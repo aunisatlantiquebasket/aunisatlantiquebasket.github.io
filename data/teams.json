@@ -105,7 +105,7 @@
     "ffbbId": "200000005396778",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005396778",
     "ranking": {
-      "position": 1,
+      "position": 2,
       "points": 3,
       "played": 1,
       "wins": 1,
@@ -114,6 +114,19 @@
     "standings": [
       {
         "position": 1,
+        "name": "Saint-xandre 2",
+        "logo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
+        "points": 4,
+        "played": 2,
+        "wins": 1,
+        "losses": 1,
+        "scored": 112,
+        "conceded": 45,
+        "diff": 67,
+        "isUs": false
+      },
+      {
+        "position": 2,
         "name": "Aunis Atlantique Basket",
         "logo": "/img/clubs/92df6cec-055e-4020-b4e8-132576e90bc4.png",
         "points": 3,
@@ -126,7 +139,7 @@
         "isUs": true
       },
       {
-        "position": 2,
+        "position": 3,
         "name": "Stade Rochelais Basket 4",
         "logo": "/img/clubs/4b960841-5d7e-4b4d-b892-6cef90e7e17a.png",
         "points": 3,
@@ -139,29 +152,16 @@
         "isUs": false
       },
       {
-        "position": 3,
-        "name": "Saint-xandre 2",
-        "logo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
-        "points": 1,
-        "played": 1,
-        "wins": 0,
-        "losses": 1,
-        "scored": 42,
-        "conceded": 43,
-        "diff": -1,
-        "isUs": false
-      },
-      {
         "position": 4,
         "name": "Aunis Atlantique Basket 2",
         "logo": "/img/clubs/92df6cec-055e-4020-b4e8-132576e90bc4.png",
-        "points": 1,
-        "played": 1,
+        "points": 2,
+        "played": 2,
         "wins": 0,
-        "losses": 1,
-        "scored": 5,
-        "conceded": 48,
-        "diff": -43,
+        "losses": 2,
+        "scored": 7,
+        "conceded": 118,
+        "diff": -111,
         "isUs": false
       }
     ]
@@ -568,14 +568,27 @@
     "trainingVenue": "Complexe socio-éducatif de Saint-Jean-de-Liversay, Rue du 19 mars, 17170 Saint-Jean-de-Liversay",
     "ranking": {
       "position": 4,
-      "points": 1,
-      "played": 1,
+      "points": 2,
+      "played": 2,
       "wins": 0,
-      "losses": 1
+      "losses": 2
     },
     "standings": [
       {
         "position": 1,
+        "name": "Saint-xandre 2",
+        "logo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
+        "points": 4,
+        "played": 2,
+        "wins": 1,
+        "losses": 1,
+        "scored": 112,
+        "conceded": 45,
+        "diff": 67,
+        "isUs": false
+      },
+      {
+        "position": 2,
         "name": "Aunis Atlantique Basket",
         "logo": "/img/clubs/92df6cec-055e-4020-b4e8-132576e90bc4.png",
         "points": 3,
@@ -588,7 +601,7 @@
         "isUs": false
       },
       {
-        "position": 2,
+        "position": 3,
         "name": "Stade Rochelais Basket 4",
         "logo": "/img/clubs/4b960841-5d7e-4b4d-b892-6cef90e7e17a.png",
         "points": 3,
@@ -601,29 +614,16 @@
         "isUs": false
       },
       {
-        "position": 3,
-        "name": "Saint-xandre 2",
-        "logo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
-        "points": 1,
-        "played": 1,
-        "wins": 0,
-        "losses": 1,
-        "scored": 42,
-        "conceded": 43,
-        "diff": -1,
-        "isUs": false
-      },
-      {
         "position": 4,
         "name": "Aunis Atlantique Basket",
         "logo": "/img/clubs/92df6cec-055e-4020-b4e8-132576e90bc4.png",
-        "points": 1,
-        "played": 1,
+        "points": 2,
+        "played": 2,
         "wins": 0,
-        "losses": 1,
-        "scored": 5,
-        "conceded": 48,
-        "diff": -43,
+        "losses": 2,
+        "scored": 7,
+        "conceded": 118,
+        "diff": -111,
         "isUs": true
       }
     ]

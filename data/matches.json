@@ -377,6 +377,10 @@
     "opponent": "Saint-xandre 2",
     "home": false,
     "venue": "Salle polyvalente, Saint-Xandre",
+    "score": {
+      "us": 2,
+      "them": 70
+    },
     "source": "ffbb",
     "round": 2,
     "opponentLogo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
