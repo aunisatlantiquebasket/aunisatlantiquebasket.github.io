@@ -170,8 +170,8 @@
     "slug": "u13-masculins",
     "name": "U13 Masculins",
     "category": "Jeunes",
-    "championship": "Départementale masculine U13 - Phase 2 ()",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423728",
+    "championship": "Départementale masculine U13 (DMU13), poule D",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005377211",
     "trainings": [
       {
         "time": "Lundi 18h00 – 19h30",
@@ -189,7 +189,7 @@
       }
     ],
     "players": [],
-    "ffbbId": "200000005423728",
+    "ffbbId": "200000005377211",
     "ranking": {
       "position": 1,
       "points": 4,
@@ -266,14 +266,15 @@
     ],
     "ffbbKey": "U13-M-1",
     "active": true,
-    "coach": "Alexandre, Julien, Guillaume"
+    "coach": "Alexandre, Julien, Guillaume",
+    "rankingPhase": 1
   },
   {
     "slug": "u15-feminines",
     "name": "U15 Féminines",
     "category": "Jeunes",
-    "championship": "Départementale féminine U15 - Phase 2 ()",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423769",
+    "championship": "Départementale féminine U15 (DFU15), poule B",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005377820",
     "trainings": [
       {
         "time": "Lundi 19h00 – 20h30",
@@ -291,7 +292,7 @@
       }
     ],
     "players": [],
-    "ffbbId": "200000005423769",
+    "ffbbId": "200000005377820",
     "ranking": {
       "position": 2,
       "points": 4,
@@ -368,7 +369,8 @@
     ],
     "ffbbKey": "U15-F-1",
     "active": true,
-    "coach": "Noé, Jérémie"
+    "coach": "Noé, Jérémie",
+    "rankingPhase": 1
   },
   {
     "slug": "seniors-masculins",
