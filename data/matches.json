@@ -12,6 +12,7 @@
     },
     "source": "ffbb",
     "round": 2,
+    "opponentLogo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850066"
   },
   {
@@ -21,8 +22,13 @@
     "opponent": "Stade Rochelais Basket 4",
     "home": false,
     "venue": "Gymnase du Pas des Laquais, La Rochelle",
+    "score": {
+      "us": 28,
+      "them": 42
+    },
     "source": "ffbb",
     "round": 2,
+    "opponentLogo": "/img/clubs/4b960841-5d7e-4b4d-b892-6cef90e7e17a.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850065"
   },
   {
@@ -34,6 +40,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 2,
+    "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850091"
   },
   {
@@ -45,6 +52,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 3,
+    "opponentLogo": "/img/clubs/9b9afd4b-a20b-44d8-83de-c951d62dea3d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423728"
   },
   {
@@ -56,6 +64,7 @@
     "venue": "Salle du COSEC, Royan",
     "source": "ffbb",
     "round": 7,
+    "opponentLogo": "/img/clubs/52ed1311-e741-41c6-b3c3-593ae830f676.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645950"
   }
 ]
