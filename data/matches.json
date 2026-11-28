@@ -38,6 +38,10 @@
     "opponent": "Aytre Basket Ball 2",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 14,
+      "them": 40
+    },
     "source": "ffbb",
     "round": 2,
     "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
@@ -50,6 +54,10 @@
     "opponent": "Oleron Basket Club",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 49,
+      "them": 68
+    },
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/9b9afd4b-a20b-44d8-83de-c951d62dea3d.png",
@@ -66,5 +74,17 @@
     "round": 7,
     "opponentLogo": "/img/clubs/52ed1311-e741-41c6-b3c3-593ae830f676.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645950"
+  },
+  {
+    "id": "ffbb-200000014939930",
+    "teamSlug": "u15-feminines",
+    "date": "2026-12-05T13:00:00",
+    "opponent": "CTC Basket Océan 17 - Saint-Agnant",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 4,
+    "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423769"
   }
 ]
