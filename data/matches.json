@@ -70,6 +70,10 @@
     "opponent": "Royan Basket Côte de Beauté 2",
     "home": false,
     "venue": "Salle du COSEC, Royan",
+    "score": {
+      "us": 98,
+      "them": 50
+    },
     "source": "ffbb",
     "round": 7,
     "opponentLogo": "/img/clubs/52ed1311-e741-41c6-b3c3-593ae830f676.png",
@@ -86,5 +90,17 @@
     "round": 4,
     "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423769"
+  },
+  {
+    "id": "ffbb-200000014645955",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-12-05T21:00:00",
+    "opponent": "Saint-Rogatien Basket Club 3",
+    "home": false,
+    "venue": "Salle Josette & Philippe Pinaud",
+    "source": "ffbb",
+    "round": 8,
+    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645955"
   }
 ]
