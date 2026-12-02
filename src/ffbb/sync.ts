@@ -304,10 +304,15 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       }
     }
 
-    // Sécurité : une équipe qui avait des matchs et n'en a plus aucun signale une page FFBB mal lue
+    // Sécurité : la source FFBB renvoie parfois des poules incomplètes (service « dégradé ») ; un match connu
+    // ne disparaît pas en cours de saison, donc les matchs déjà connus d'une équipe engagée et absents
+    // de la lecture sont conservés tels quels, au lieu d'être effacés ou de bloquer toute la synchronisation.
+    const readIds = new Set(ffbbMatches.map((m) => m.id));
     for (const team of engaged) {
-      const hadMatches = [...previous.values()].some((m) => m.teamSlug === team.slug);
-      if (hadMatches && !matchCount.get(team.slug)) throw new Error(`aucun match lu pour « ${team.name} » alors qu'il y en avait (page FFBB modifiée ?)`);
+      const kept = [...previous.values()].filter((m) => m.source === "ffbb" && m.teamSlug === team.slug && !readIds.has(m.id));
+      if (!kept.length) continue;
+      ffbbMatches.push(...kept);
+      log(`FFBB : ${team.name} → ${kept.length} match(s) absent(s) de la source FFBB, conservé(s)`);
     }
 
     // Équipes FFBB qui ne sont plus engagées : masquées du site (pas supprimées, elles reviennent si réengagées)
