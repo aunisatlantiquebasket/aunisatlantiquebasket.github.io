@@ -1,7 +1,6 @@
 {
-  "lastAttempt": "2026-12-01T16:00:34.902Z",
-  "lastSuccess": "2026-11-29T07:22:36.842Z",
+  "lastAttempt": "2026-12-03T17:16:44.696Z",
+  "lastSuccess": "2026-12-03T17:16:44.696Z",
   "teams": 9,
-  "matches": 7,
-  "error": "API FFBB : HTTP 404 sur /club/200000002678561/teams"
+  "matches": 62
 }

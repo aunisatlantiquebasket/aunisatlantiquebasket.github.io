@@ -34,6 +34,22 @@
     "competition": "Phase 1"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278657",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-09-20T13:00:00",
+    "opponent": "Saujon Basket Club 2",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "score": {
+      "us": 53,
+      "them": 93
+    },
+    "source": "ffbb",
+    "round": 1,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278657",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645920",
     "teamSlug": "seniors-masculins",
     "date": "2026-09-20T13:00:00",
@@ -85,6 +101,22 @@
     "competition": "Phase 1"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278670",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-09-26T19:00:00",
+    "opponent": "Surgeres",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 61,
+      "them": 52
+    },
+    "source": "ffbb",
+    "round": 2,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278670",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645925",
     "teamSlug": "seniors-masculins",
     "date": "2026-09-26T19:00:00",
@@ -119,6 +151,22 @@
     "competition": "Phase 1"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278683",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-10-03T19:00:00",
+    "opponent": "Marennes Bourcefranc BBMB",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 42,
+      "them": 79
+    },
+    "source": "ffbb",
+    "round": 3,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278683",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645930",
     "teamSlug": "seniors-masculins",
     "date": "2026-10-03T19:00:00",
@@ -151,6 +199,22 @@
     "opponentLogo": "/img/clubs/9d4fcdff-cd76-4a7d-bb9b-659b2087ce92.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dmu13/match/200000014757790",
     "competition": "Phase 1"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278695",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-10-10T21:00:00",
+    "opponent": "Cire sports 2",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "score": {
+      "us": 56,
+      "them": 81
+    },
+    "source": "ffbb",
+    "round": 4,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278695",
+    "competition": "Championnat"
   },
   {
     "id": "ffbb-200000014645935",
@@ -204,6 +268,22 @@
     "competition": "Phase 1"
   },
   {
+    "id": "ffbb-sc_200000003060019_15944995",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-10-31T20:00:00",
+    "opponent": "Marennes Bourcefranc BBMB",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 0,
+      "them": 20
+    },
+    "source": "ffbb",
+    "round": 1,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005373979",
+    "competition": "Coupe 17 Michel Château, 1/16ème de finale"
+  },
+  {
     "id": "ffbb-200000014737574",
     "teamSlug": "seniors-masculins",
     "date": "2026-10-31T20:00:00",
@@ -253,6 +333,22 @@
     "opponentLogo": "/img/clubs/6a0c5fb5-b934-4442-bf42-22d5695f073b.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423769",
     "competition": "Phase 2"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278706",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-11-07T19:00:00",
+    "opponent": "Union Basket Angoulins Chatelaillon 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 66,
+      "them": 53
+    },
+    "source": "ffbb",
+    "round": 5,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278706",
+    "competition": "Championnat"
   },
   {
     "id": "ffbb-200000014645940",
@@ -354,6 +450,22 @@
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278718",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-11-14T21:00:00",
+    "opponent": "Rochefort Basket Club 2",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "score": {
+      "us": 54,
+      "them": 79
+    },
+    "source": "ffbb",
+    "round": 6,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278718",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645945",
     "teamSlug": "seniors-masculins",
     "date": "2026-11-14T21:00:00",
@@ -448,7 +560,8 @@
     "source": "ffbb",
     "round": 7,
     "opponentLogo": "/img/clubs/52ed1311-e741-41c6-b3c3-593ae830f676.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645950"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645950",
+    "competition": "Championnat"
   },
   {
     "id": "ffbb-200000014939930",
@@ -468,11 +581,24 @@
     "date": "2026-12-05T21:00:00",
     "opponent": "Saint-Rogatien Basket Club 3",
     "home": false,
-    "venue": "Salle Josette & Philippe Pinaud",
+    "venue": "Salle Josette & Philippe Pinaud, Saint-Rogatien",
     "source": "ffbb",
     "round": 8,
     "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645955"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645955",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278740",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-12-05T21:00:00",
+    "opponent": "ST Rogatien Foyer Rural 3",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 8,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278740",
+    "competition": "Championnat"
   },
   {
     "id": "ffbb-200000014850098",
@@ -537,6 +663,18 @@
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850069"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278750",
+    "teamSlug": "seniors-masculins",
+    "date": "2026-12-12T19:00:00",
+    "opponent": "Basket Club Gemozac Pons",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 9,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278750",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645960",
     "teamSlug": "seniors-masculins",
     "date": "2026-12-12T19:00:00",
@@ -547,6 +685,18 @@
     "round": 9,
     "opponentLogo": "/img/clubs/f29e2599-0d38-4a39-9225-f9b8505abb1b.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645960",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278760",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-01-09T19:00:00",
+    "opponent": "Saujon Basket Club 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 10,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278760",
     "competition": "Championnat"
   },
   {
@@ -563,6 +713,18 @@
     "competition": "Championnat"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278771",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-01-17T15:30:00",
+    "opponent": "Surgeres",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 11,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278771",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645970",
     "teamSlug": "seniors-masculins",
     "date": "2027-01-17T15:30:00",
@@ -573,6 +735,18 @@
     "round": 11,
     "opponentLogo": "/img/clubs/caf28633-fc09-4f43-a950-81da7ccf5b33.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645970",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278780",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-01-30T19:00:00",
+    "opponent": "Marennes Bourcefranc BBMB",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 12,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278780",
     "competition": "Championnat"
   },
   {
@@ -589,6 +763,18 @@
     "competition": "Championnat"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278790",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-02-06T19:00:00",
+    "opponent": "Cire sports 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 13,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278790",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645980",
     "teamSlug": "seniors-masculins",
     "date": "2027-02-06T19:00:00",
@@ -599,6 +785,18 @@
     "round": 13,
     "opponentLogo": "/img/clubs/6786ecf4-f8a6-49ef-921b-3ca41c43c477.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645980",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278804",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-03-06T18:30:00",
+    "opponent": "Union Basket Angoulins Chatelaillon 2",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 14,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278804",
     "competition": "Championnat"
   },
   {
@@ -615,6 +813,18 @@
     "competition": "Championnat"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278817",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-03-13T19:00:00",
+    "opponent": "Rochefort Basket Club 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 15,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278817",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014645990",
     "teamSlug": "seniors-masculins",
     "date": "2027-03-13T19:00:00",
@@ -625,6 +835,18 @@
     "round": 15,
     "opponentLogo": "/img/clubs/9d4fcdff-cd76-4a7d-bb9b-659b2087ce92.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645990",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278829",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-03-27T19:00:00",
+    "opponent": "Royan Basket Cote de Beaute 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 16,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278829",
     "competition": "Championnat"
   },
   {
@@ -641,6 +863,18 @@
     "competition": "Championnat"
   },
   {
+    "id": "ffbb-sc_200000003054630_15278840",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-04-03T19:00:00",
+    "opponent": "ST Rogatien Foyer Rural 3",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 17,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278840",
+    "competition": "Championnat"
+  },
+  {
     "id": "ffbb-200000014646000",
     "teamSlug": "seniors-masculins",
     "date": "2027-04-03T19:00:00",
@@ -651,6 +885,18 @@
     "round": 17,
     "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014646000",
+    "competition": "Championnat"
+  },
+  {
+    "id": "ffbb-sc_200000003054630_15278850",
+    "teamSlug": "seniors-masculins",
+    "date": "2027-04-10T20:00:00",
+    "opponent": "Basket Club Gemozac Pons",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 18,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/sc_200000003054630_15278850",
     "competition": "Championnat"
   },
   {
