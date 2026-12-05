@@ -304,6 +304,36 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       }
     }
 
+    // Match déjà connu lu sous un autre identifiant : la source FFBB change parfois sa numérotation
+    // (« 200000014645960 » devenu « sc_200000003054630_15278750 »), l'écriture des adversaires (« Angoulins UBAC »
+    // pour « Angoulins UBAC 2 ») et confond même deux équipes du club d'une même poule (U11-1 et U11-2).
+    // Le planning des bénévoles et ses inscriptions sont rattachés à l'identifiant : le match connu garde donc
+    // son identifiant, son équipe et son adversaire, et la nouvelle lecture n'apporte que l'horaire, le score et le lieu.
+    // Il est reconnu le même jour, dans la même catégorie (U11-1 / U11-2), d'après l'adversaire et l'heure.
+    const family = (slug: string) => slug.replace(/-\d+$/, "");
+    const generic = new Set(["basket", "club", "ball", "saint", "sports", "sport", "foyer", "rural", "ctc", "union", "bc"]);
+    const words = (s: string) => new Set(s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3 && !generic.has(w)));
+    const claimed = new Set(ffbbMatches.filter((m) => previous.has(m.id)).map((m) => m.id));
+    for (const m of ffbbMatches) {
+      if (previous.has(m.id)) continue;
+      const mw = words(m.opponent);
+      let best: { p: Match; score: number } | undefined;
+      for (const p of previous.values()) {
+        if (claimed.has(p.id) || family(p.teamSlug) !== family(m.teamSlug) || p.date.slice(0, 10) !== m.date.slice(0, 10)) continue;
+        const opponent = [...words(p.opponent)].some((w) => mw.has(w));
+        const time = p.date.slice(11, 16) === m.date.slice(11, 16);
+        if (!opponent && !time) continue;
+        const score = (opponent ? 4 : 0) + (time ? 2 : 0) + (p.teamSlug === m.teamSlug ? 1 : 0) + (p.home === m.home ? 1 : 0);
+        if (!best || score > best.score) best = { p, score };
+      }
+      if (!best) continue;
+      const p = best.p;
+      claimed.add(p.id);
+      const kept = { id: p.id, teamSlug: p.teamSlug, opponent: p.opponent, home: p.home, opponentLogo: p.opponentLogo, ffbbUrl: p.ffbbUrl, round: p.round };
+      Object.assign(m, Object.fromEntries(Object.entries(kept).filter(([, v]) => v !== undefined)));
+      if (m.venue === UNKNOWN_VENUE && p.venue) m.venue = p.venue; // salle connue gardée si la source ne la donne plus
+    }
+
     // Sécurité : la source FFBB renvoie parfois des poules incomplètes (service « dégradé ») ; un match connu
     // ne disparaît pas en cours de saison, donc les matchs déjà connus d'une équipe engagée et absents
     // de la lecture sont conservés tels quels, au lieu d'être effacés ou de bloquer toute la synchronisation.
@@ -313,6 +343,11 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       if (!kept.length) continue;
       ffbbMatches.push(...kept);
       log(`FFBB : ${team.name} → ${kept.length} match(s) absent(s) de la source FFBB, conservé(s)`);
+    }
+    // Étiquettes de compétition homogènes par équipe : si certains matchs n'en ont pas (matchs conservés), aucune
+    for (const team of engaged) {
+      const own = ffbbMatches.filter((m) => m.teamSlug === team.slug);
+      if (own.some((m) => !m.competition)) for (const m of own) delete m.competition;
     }
 
     // Équipes FFBB qui ne sont plus engagées : masquées du site (pas supprimées, elles reviennent si réengagées)
