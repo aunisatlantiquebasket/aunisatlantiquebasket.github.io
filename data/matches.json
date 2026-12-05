@@ -321,6 +321,22 @@
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061"
   },
   {
+    "id": "ffbb-200000014850061-u11-2",
+    "teamSlug": "u11-2",
+    "date": "2026-11-14T17:00:00",
+    "opponent": "U11-1",
+    "home": false,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 5,
+      "them": 48
+    },
+    "source": "ffbb",
+    "round": 1,
+    "opponentLogo": "/img/logo-rond.svg",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061"
+  },
+  {
     "id": "ffbb-200000014939913",
     "teamSlug": "u15-feminines",
     "date": "2026-11-14T17:00:00",
@@ -336,22 +352,6 @@
     "opponentLogo": "/img/clubs/cc3cdbcf-7074-4a39-9c88-a956785aae7a.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423769",
     "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-200000014850061-u11-2",
-    "teamSlug": "u11-2",
-    "date": "2026-11-14T17:00:00",
-    "opponent": "U11-1",
-    "home": false,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "score": {
-      "us": 5,
-      "them": 48
-    },
-    "source": "ffbb",
-    "round": 1,
-    "opponentLogo": "/img/logo-rond.svg",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061"
   },
   {
     "id": "ffbb-200000014645945",
@@ -459,6 +459,10 @@
     "opponent": "CTC Basket Océan 17 - Saint-Agnant",
     "home": false,
     "venue": "Salle à confirmer",
+    "score": {
+      "us": 71,
+      "them": 43
+    },
     "source": "ffbb",
     "round": 4,
     "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
