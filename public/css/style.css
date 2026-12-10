@@ -137,6 +137,16 @@ p { margin: 0 0 1em; }
 .main-nav a.nav-members { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; border: 1px solid rgba(255, 255, 255, .25); }
 .main-nav a.nav-members .icon { width: 16px; height: 16px; }
 .main-nav a.nav-members .icon-sporteasy { width: 26px; }
+.main-nav .nav-install {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 8px 12px;
+  border: 1px solid rgba(134, 189, 64, .55); border-radius: 999px; background: transparent; cursor: pointer;
+  color: #cfd6db; font: inherit; font-weight: 500; font-size: .95rem; white-space: nowrap;
+}
+.main-nav .nav-install:hover { color: #fff; background: rgba(134, 189, 64, .15); }
+.main-nav .nav-install .icon { width: 16px; height: 16px; color: var(--green-light); }
+.main-nav .nav-install[hidden] { display: none; }
+/* Barre de menu sur une ligne (ordinateur) : pas la place, le bouton reste dans le pied de page */
+@media (min-width: 1061px) { .main-nav .nav-install { display: none; } }
 .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
 .nav-toggle-label { display: none; color: #fff; cursor: pointer; padding: 8px; border-radius: 10px; }
 .nav-toggle-label .icon { width: 26px; height: 26px; display: block; }
@@ -556,6 +566,13 @@ a.contact-card:hover { text-decoration: none; border-color: var(--green); box-sh
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer a { color: #cfd6db; }
 .site-footer a:hover { color: var(--green-light); }
+.footer-install {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: #cfd6db; font: inherit; text-align: left;
+}
+.footer-install:hover { color: var(--green-light); }
+.footer-install .icon { width: 16px; height: 16px; color: var(--green-light); }
+.site-footer li[hidden] { display: none; }
 .footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
 .footer-contact .icon { color: var(--green); margin-top: 4px; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .08); padding: 18px 20px; font-size: .82rem; color: #7f8c95; }
@@ -586,6 +603,7 @@ a.contact-card:hover { text-decoration: none; border-color: var(--green); box-sh
     display: none;
   }
   .main-nav a:not(.btn) { padding: 12px 14px; border-radius: 12px; font-size: 1.05rem; }
+  .main-nav .nav-install { margin: 8px 0 0 8px; padding: 12px 14px; border-radius: 12px; font-size: 1.05rem; }
   .nav-toggle:checked ~ .main-nav { display: flex; }
   .nav-toggle:checked + .nav-toggle-label .when-open { display: block; }
   .nav-toggle:checked + .nav-toggle-label .when-closed { display: none; }
