@@ -415,6 +415,7 @@
     },
     "source": "ffbb",
     "round": 2,
+    "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850091"
   },
   {
@@ -430,6 +431,7 @@
     },
     "source": "ffbb",
     "round": 3,
+    "opponentLogo": "/img/clubs/9b9afd4b-a20b-44d8-83de-c951d62dea3d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005423728",
     "competition": "Phase 2"
   },
@@ -446,6 +448,7 @@
     },
     "source": "ffbb",
     "round": 7,
+    "opponentLogo": "/img/clubs/52ed1311-e741-41c6-b3c3-593ae830f676.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dm2/match/200000014645950",
     "competition": "Championnat"
   },
