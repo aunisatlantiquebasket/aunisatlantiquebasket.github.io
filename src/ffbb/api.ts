@@ -44,8 +44,23 @@ interface ApiClassement {
   difference: number;
   organisme_logo_id: string | null;
 }
+/** Ligne de classement au format de l'API depuis fin novembre 2026 (noms de champs en camelCase,
+ *  sans numéro d'équipe ni logo ; en phase 2, identifiants provisoires « meili_… ») */
+interface ApiClassementV2 {
+  idEngagement: { id: string; nom: string } | null;
+  position: number;
+  points: number;
+  matchJoues: number;
+  gagnes: number;
+  perdus: number;
+  paniersMarques: number;
+  paniersEncaisses: number;
+  difference: number;
+}
 interface ApiRencontre {
   id: string;
+  logoEquipe1?: string; // id du logo du club, parfois vide
+  logoEquipe2?: string;
   numeroJournee: string;
   resultatEquipe1: string | null;
   resultatEquipe2: string | null;
@@ -55,9 +70,11 @@ interface ApiRencontre {
   date_rencontre: string;
 }
 interface ApiPoule {
+  nom?: string; // "Poule A"
   rencontres: ApiRencontre[];
   classements: ApiClassement[];
 }
+type RawPoule = { nom?: string; rencontres?: ApiRencontre[]; classements?: (ApiClassement | ApiClassementV2)[] };
 
 async function get<T>(path: string): Promise<T> {
   // Le service renvoie parfois des erreurs passagères (502…) : jusqu'à 4 essais espacés
@@ -81,9 +98,75 @@ let poules = new Map<string, Promise<ApiPoule>>();
 
 function loadPoule(id: string): Promise<ApiPoule> {
   let p = poules.get(id);
-  // Les lignes de classement sans équipe (engagement retiré…) sont ignorées
-  if (!p) poules.set(id, (p = get<ApiPoule>(`/poule/${id}`).then((poule) => ({ ...poule, classements: (poule.classements ?? []).filter((c) => c.id_engagement) }))));
+  if (!p) poules.set(id, (p = get<RawPoule>(`/poule/${id}`).then((poule) => normalizePoule(poule, id))));
   return p;
+}
+
+const simplify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+/** "CIRE SPORTS - 2" → ["CIRE SPORTS", "2"] ; "SURGERES" → ["SURGERES", ""] */
+const splitLabel = (label: string): [string, string] => {
+  const m = label.match(/^(.*\S)\s+-\s+(\d+)$/);
+  return m ? [m[1], m[2]] : [label, ""];
+};
+
+/**
+ * Classement ramené à un seul format, quel que soit celui de l'API (l'ancien, ou le nouveau sans numéro
+ * d'équipe ni logo). Numéro et logo de chaque équipe sont alors retrouvés dans les rencontres de la poule,
+ * et nos équipes reconnues à leur nom quand l'identifiant fourni est provisoire.
+ * Les lignes de classement sans équipe (engagement retiré…) sont ignorées.
+ */
+function normalizePoule(poule: RawPoule, pouleId: string): ApiPoule {
+  const rencontres = poule.rencontres ?? [];
+  const rows = poule.classements ?? [];
+  const old = rows.filter((c): c is ApiClassement => "id_engagement" in c && Boolean(c.id_engagement));
+  if (old.length) return { nom: poule.nom, rencontres, classements: old };
+
+  // Libellés des équipes dans les rencontres ("CIRE SPORTS - 2") et logo de chacune
+  const labels = new Set<string>();
+  const logos = new Map<string, string>();
+  for (const r of rencontres) {
+    for (const [label, logo] of [[r.nomEquipe1, r.logoEquipe1], [r.nomEquipe2, r.logoEquipe2]] as const) {
+      if (!label?.trim()) continue;
+      labels.add(label);
+      if (logo) logos.set(label, logo);
+    }
+  }
+  const ours = [...teamsByPath.values()].filter((t) => t.pouleId === pouleId);
+  const clubName = simplify(club.name);
+
+  const classements: ApiClassement[] = [];
+  for (const c of rows as ApiClassementV2[]) {
+    if (!c.idEngagement?.id) continue;
+    const [nom, numberInName] = splitLabel(c.idEngagement.nom);
+    let id = c.idEngagement.id;
+    let number = numberInName;
+    const mine = ours.find((t) => t.engagementId === id);
+    if (mine) number = mine.number;
+    else if (simplify(nom) === clubName && ours.length === 1) {
+      // Identifiant provisoire (phase 2) : notre seule équipe de la poule
+      id = ours[0].engagementId;
+      number = ours[0].number;
+    } else if (!number) {
+      // Numéro retrouvé dans les rencontres, s'il n'y a qu'une équipe de ce club dans la poule
+      const same = [...labels].filter((l) => simplify(splitLabel(l)[0]) === simplify(nom));
+      if (same.length === 1) number = splitLabel(same[0])[1];
+    }
+    const label = number && number !== "1" ? `${nom} - ${number}` : nom;
+    const logo = logos.get(label) ?? logos.get(`${nom} - ${number || "1"}`) ?? null;
+    classements.push({
+      id_engagement: { id, nom, numero_equipe: number === "1" ? "" : number },
+      position: c.position,
+      points: c.points,
+      match_joues: c.matchJoues,
+      gagnes: c.gagnes,
+      perdus: c.perdus,
+      paniers_marques: c.paniersMarques,
+      paniers_encaisses: c.paniersEncaisses,
+      difference: c.difference,
+      organisme_logo_id: logo,
+    });
+  }
+  return { nom: poule.nom, rencontres, classements };
 }
 
 /** Compétition (code, sexe, type) qui contient la poule, retrouvée par le moteur de recherche */
@@ -132,7 +215,8 @@ export async function getClubTeams(clubPath: string, organismeId: string): Promi
       sexe: /mixte/i.test(t.competition) ? "X" : /^f/i.test(comp.sexe) ? "F" : /^m/i.test(comp.sexe) ? "M" : comp.sexe,
       label: t.competition,
       competition: comp.code,
-      poule: comp.poules?.find((p) => p.id === t.poule_id)?.nom ?? "",
+      // Compétition absente du moteur de recherche (phase 2…) : nom de la poule lu dans la poule elle-même
+      poule: comp.poules?.find((p) => p.id === t.poule_id)?.nom ?? (await loadPoule(t.poule_id).catch(() => undefined))?.nom ?? "",
       phase: "",
       position: "",
       points: "",

@@ -117,7 +117,8 @@ function competitionLabel(t: FfbbClubTeam): string {
 }
 
 function championship(t: FfbbClubTeam): string {
-  return [`${t.label} (${t.competition})`, t.phase, t.poule?.replace(/^Poule/, "poule")].filter(Boolean).join(", ");
+  // Code de compétition inconnu (compétition absente du moteur de recherche) : pas de parenthèses vides
+  return [t.competition ? `${t.label} (${t.competition})` : t.label, t.phase, t.poule?.replace(/^Poule/, "poule")].filter(Boolean).join(", ");
 }
 
 // ---------- Synchronisation ----------
