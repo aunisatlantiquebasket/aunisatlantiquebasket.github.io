@@ -526,6 +526,10 @@
     "opponent": "Ciré Sports",
     "home": false,
     "venue": "Salle à confirmer",
+    "score": {
+      "us": 56,
+      "them": 72
+    },
     "source": "ffbb",
     "round": 5,
     "opponentLogo": "/img/clubs/6786ecf4-f8a6-49ef-921b-3ca41c43c477.png",
@@ -539,6 +543,10 @@
     "opponent": "Stade Rochelais Basket 4",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 0,
+      "them": 70
+    },
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/4b960841-5d7e-4b4d-b892-6cef90e7e17a.png",
@@ -551,6 +559,10 @@
     "opponent": "Saint-xandre 2",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 41,
+      "them": 40
+    },
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
@@ -563,6 +575,10 @@
     "opponent": "BC Élan Gémozacais",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
+    "score": {
+      "us": 31,
+      "them": 75
+    },
     "source": "ffbb",
     "round": 9,
     "opponentLogo": "/img/clubs/f29e2599-0d38-4a39-9225-f9b8505abb1b.png",
