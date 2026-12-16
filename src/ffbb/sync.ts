@@ -295,6 +295,18 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       m.opponentLogo = "/img/logo-rond.svg";
     }
 
+    // Adversaire sans logo (la FFBB n'en donne pas toujours, en phase 2 du mini-basket…) : logo du même club
+    // déjà connu par un autre match ou un classement (« Surgères 2 » prend celui de « Surgères »)
+    const clubOf = (name: string) =>
+      name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+\d+$/, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const knownLogos = new Map<string, string>();
+    const remember = (name: string, logo?: string) => {
+      if (logo && !logo.includes("logo-rond") && !knownLogos.has(clubOf(name))) knownLogos.set(clubOf(name), logo);
+    };
+    for (const m of [...ffbbMatches, ...matches]) remember(m.opponent, m.opponentLogo);
+    for (const t of teams) for (const s of t.standings ?? []) if (!s.isUs) remember(s.name, s.logo);
+    for (const m of ffbbMatches) if (!m.opponentLogo) m.opponentLogo = knownLogos.get(clubOf(m.opponent));
+
     // Compétitions d'une équipe : le championnat devient « Phase 1 » quand une phase 2 existe ;
     // une seule compétition : pas de regroupement, l'étiquette est retirée
     // Nouvelle phase commencée sans classement publié : celui affiché est celui de la phase précédente

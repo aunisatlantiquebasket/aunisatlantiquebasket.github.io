@@ -283,10 +283,15 @@ export async function getTeamPage(teamPath: string): Promise<{ rencontres: FfbbR
   // Adversaire écrit sans son numéro dans la poule ("MARSILLY") : numéro repris de la liste des matchs du club ("MARSILLY - 2")
   const withNumber = (label: string, matchId: string): string => {
     const known = opponentLabels.get(matchKey(matchId));
+    if (!known) return label;
     const [name, number] = splitLabel(label);
-    if (!known || number) return label;
     const [knownName, knownNumber] = splitLabel(known);
-    return knownNumber && normalize(knownName) === normalize(name) ? known : label;
+    if (!number) return knownNumber && normalize(knownName) === normalize(name) ? known : label;
+    // Même équipe écrite autrement ("ST ROGATIEN FOYER RURAL - 3" pour "SAINT ROGATIEN BASKET CLUB - 3") :
+    // même numéro et un mot distinctif en commun, le nom officiel de la liste du club est gardé
+    const generic = new Set(["SAINT", "SAINTE", "BASKET", "CLUB", "BALL", "SPORTS", "FOYER", "RURAL", "UNION"]);
+    const words = (s: string) => normalize(s).split(/[^A-Z]+/).filter((w) => w.length >= 4 && !generic.has(w));
+    return knownNumber === number && words(knownName).some((w) => words(name).includes(w)) ? known : label;
   };
 
   const rencontres = poule.rencontres.map((r) => ({
