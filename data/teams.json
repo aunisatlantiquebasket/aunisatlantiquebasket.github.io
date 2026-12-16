@@ -36,7 +36,7 @@
     "standings": [
       {
         "position": 1,
-        "name": "Aytre Basket Ball 2",
+        "name": "Aytré Basket Ball 2",
         "logo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
         "points": 6,
         "played": 3,
@@ -628,6 +628,7 @@
         "diff": 66,
         "isUs": false
       }
-    ]
+    ],
+    "rankingPhase": 1
   }
 ]
