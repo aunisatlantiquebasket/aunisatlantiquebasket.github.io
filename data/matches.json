@@ -603,6 +603,7 @@
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 1,
+    "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -623,11 +624,12 @@
     "id": "ffbb-sc_200000003069119_16155866",
     "teamSlug": "u11-1",
     "date": "2027-01-16T00:00:00",
-    "opponent": "Saint-Rogatien Foyer Rural 3",
+    "opponent": "Saint-Rogatien Basket Club 3",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 2,
+    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -730,6 +732,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 5,
+    "opponentLogo": "/img/clubs/caf28633-fc09-4f43-a950-81da7ccf5b33.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -792,6 +795,7 @@
     "venue": "Complexe Sportif des Galeres, Aytré",
     "source": "ffbb",
     "round": 3,
+    "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-4/match/sc_200000003069130_16155100",
     "competition": "Phase 2"
   },
@@ -817,6 +821,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 8,
+    "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -837,11 +842,12 @@
     "id": "ffbb-sc_200000003069119_16155894",
     "teamSlug": "u11-1",
     "date": "2027-03-20T00:00:00",
-    "opponent": "Saint-Rogatien Foyer Rural 3",
+    "opponent": "Saint-Rogatien Basket Club 3",
     "home": false,
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 9,
+    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -969,6 +975,7 @@
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 12,
+    "opponentLogo": "/img/clubs/caf28633-fc09-4f43-a950-81da7ccf5b33.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
