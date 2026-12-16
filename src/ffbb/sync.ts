@@ -190,6 +190,11 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
     const rankingPhase = new Map<Team, number>(); // phase dont le classement est affiché
     const ordered = [...clubTeams].sort((a, b) => Number(b.type === "DIV") - Number(a.type === "DIV") || phaseOf(a) - phaseOf(b));
 
+    const siblingName = (engagementId: string) => {
+      const sibling = clubTeams.find((t) => t.id === engagementId);
+      return sibling && teams.find((t) => t.ffbbKey === ffbbKey(sibling))?.name;
+    };
+
     for (const ct of ordered) {
       const key = ffbbKey(ct);
       // L'identifiant FFBB change à chaque saison (et parfois à chaque phase) : on retrouve donc
@@ -269,7 +274,8 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
           team.standings = [];
           for (const s of standings) team.standings.push({
             position: s.position,
-            name: s.engagementId === ct.id ? club.name : labelName(s.label, names),
+            // Autre équipe du club dans la poule (U11-1 et U11-2) : son nom sur le site, comme dans le calendrier
+            name: s.engagementId === ct.id ? club.name : (siblingName(s.engagementId) ?? labelName(s.label, names)),
             logo: s.logoId ? await localLogo(s.logoId) : undefined,
             points: s.points,
             played: s.played,

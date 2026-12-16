@@ -182,7 +182,47 @@ function normalizePoule(poule: RawPoule, pouleId: string): ApiPoule {
       organisme_logo_id: logo,
     });
   }
-  return { nom: poule.nom, rencontres, classements };
+  return { nom: poule.nom, rencontres, classements: fixMergedTeams(classements, rencontres) };
+}
+
+/**
+ * Deux équipes d'un même club dans la poule (U11-1 et U11-2) : la source les confond parfois et donne à l'une
+ * les chiffres de l'autre (mêmes points, mêmes paniers). Le classement est alors recalculé à partir des scores
+ * des rencontres (victoire 2 points, défaite 1, forfait 0 ; puis différence de paniers). S'il ne retrouve pas
+ * les matchs joués de chaque équipe, le classement de la source est gardé.
+ */
+function fixMergedTeams(rows: ApiClassement[], rencontres: ApiRencontre[]): ApiClassement[] {
+  const stats = (c: ApiClassement) => [c.points, c.match_joues, c.paniers_marques, c.paniers_encaisses].join("|");
+  const merged = rows.some((a, i) =>
+    rows.some((b, j) => j > i && simplify(a.id_engagement.nom) === simplify(b.id_engagement.nom) && stats(a) === stats(b) && a.match_joues > 0),
+  );
+  if (!merged) return rows;
+
+  const key = (nom: string, number: string) => `${simplify(nom)}|${number || "1"}`;
+  const table = new Map(rows.map((c) => [key(c.id_engagement.nom, c.id_engagement.numero_equipe), { played: 0, wins: 0, losses: 0, points: 0, scored: 0, conceded: 0 }]));
+  for (const r of rencontres) {
+    const s1 = Number(r.resultatEquipe1);
+    const s2 = Number(r.resultatEquipe2);
+    if (!r.joue || r.resultatEquipe1 == null || r.resultatEquipe2 == null || Number.isNaN(s1) || Number.isNaN(s2) || s1 === s2) continue;
+    const t1 = table.get(key(...splitLabel(r.nomEquipe1)));
+    const t2 = table.get(key(...splitLabel(r.nomEquipe2)));
+    if (!t1 || !t2) return rows; // équipe non reconnue : on ne devine pas
+    const forfeit = (s1 === 20 && s2 === 0) || (s1 === 0 && s2 === 20);
+    for (const [t, us, them] of [[t1, s1, s2], [t2, s2, s1]] as const) {
+      t.played++;
+      t.scored += us;
+      t.conceded += them;
+      if (us > them) (t.wins++, (t.points += 2));
+      else (t.losses++, (t.points += forfeit ? 0 : 1));
+    }
+  }
+  const fixed = rows.map((c) => {
+    const t = table.get(key(c.id_engagement.nom, c.id_engagement.numero_equipe))!;
+    return { ...c, points: t.points, match_joues: t.played, gagnes: t.wins, perdus: t.losses, paniers_marques: t.scored, paniers_encaisses: t.conceded, difference: t.scored - t.conceded };
+  });
+  if (fixed.some((c) => c.match_joues === 0) && rows.some((c) => c.match_joues > 0 && fixed.find((f) => f.id_engagement.id === c.id_engagement.id)?.match_joues === 0)) return rows;
+  fixed.sort((a, b) => b.points - a.points || b.difference - a.difference || b.paniers_marques - a.paniers_marques);
+  return fixed.map((c, i) => ({ ...c, position: i + 1 }));
 }
 
 /** Compétition (code, sexe, type) qui contient la poule, retrouvée par le moteur de recherche */
