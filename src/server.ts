@@ -171,12 +171,14 @@ app.use(async (req, res, next) => {
   res.locals.club = club;
   res.locals.benevoles = benevoles;
   res.locals.currentPath = req.path;
-  res.locals.formatDate = (iso: string) => dateFormat.format(new Date(iso));
+  // Match à 00:00 : horaire pas encore fixé par la FFBB, la date est affichée sans heure
+  const noTime = (iso: string) => /T00:00(:00)?$/.test(iso);
+  res.locals.formatDate = (iso: string) => (noTime(iso) ? dayFormat : dateFormat).format(new Date(iso));
   res.locals.formatShortDate = (iso: string) => shortDateFormat.format(new Date(iso));
   res.locals.formatWeekday = (iso: string) => weekdayFormat.format(new Date(iso)).replace(".", "");
   res.locals.formatDay = (iso: string) => new Date(iso).getDate();
   res.locals.formatMonth = (iso: string) => monthFormat.format(new Date(iso)).replace(".", "");
-  res.locals.formatTime = (iso: string) => timeFormat.format(new Date(iso)).replace(":", "h");
+  res.locals.formatTime = (iso: string) => (noTime(iso) ? "" : timeFormat.format(new Date(iso)).replace(":", "h"));
   res.locals.formatDayMonth = (iso: string) => dayMonthFormat.format(new Date(iso));
   res.locals.formatEventDate = formatEventDate;
   res.locals.eventDay = (e: ClubEvent) => localDate(e.date).getDate();

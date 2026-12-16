@@ -65,7 +65,7 @@ function teamName(ref: FfbbEngagementRef, names: Record<string, string>): string
 /** "SAINT-JEAN-D'ANGELY" → "Saint-Jean-d'Angely" (accents : data/ffbb-noms.json) */
 function cityName(raw: string, names: Record<string, string>): string {
   const clean = raw.trim().replace(/\s+/g, " ");
-  if (names[clean]) return names[clean];
+  if (names[clean] ?? names[clean.toUpperCase()]) return names[clean] ?? names[clean.toUpperCase()];
   if (clean !== clean.toUpperCase()) return clean; // déjà en minuscules
   return clean
     .split(" ")
@@ -104,9 +104,8 @@ function uniqueSlug(base: string, teams: Team[]): string {
 }
 
 /** Nom court de la compétition pour regrouper les matchs d'une équipe : "Phase 2", "Coupe 17 Michel Château, 1/16ème de finale" */
-function competitionLabel(t: FfbbClubTeam): string {
-  const phase = t.label.match(/phase\s*(\d+)/i);
-  if (phase) return `Phase ${phase[1]}`;
+function competitionLabel(t: FfbbClubTeam, phase = 1): string {
+  if (t.type === "DIV" && phase > 1) return `Phase ${phase}`;
   if (t.type === "DIV") return "Championnat";
   // "Coupe 17 Michel Château - Seniors Masculins - 1/16ème de Finale" : sans la catégorie
   return t.label
@@ -178,7 +177,15 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
     // Championnat d'abord : c'est lui qui donne l'identifiant, le lien et le classement de l'équipe.
     // Les autres engagements de la même équipe (coupe…) ne font qu'ajouter leurs matchs.
     // Phases du championnat dans l'ordre (phase 1, phase 2…), la dernière disponible donnant le classement
-    const phaseOf = (t: FfbbClubTeam) => Number(t.label.match(/phase\s*(\d+)/i)?.[1] ?? 1);
+    // Le numéro de phase est écrit dans le libellé (« … - Phase 2 »), ou non (U11-2 passée de « Division 3 » en
+    // « Division 4 ») : les championnats d'une même équipe sont alors numérotés dans l'ordre de leur engagement
+    const phases = new Map<string, number>();
+    for (const ct of clubTeams.filter((t) => t.type === "DIV").sort((a, b) => a.id.localeCompare(b.id))) {
+      const explicit = Number(ct.label.match(/phase\s*(\d+)/i)?.[1]);
+      const before = [...phases.keys()].filter((id) => ffbbKey(clubTeams.find((t) => t.id === id)!) === ffbbKey(ct)).length;
+      phases.set(ct.id, explicit || before + 1);
+    }
+    const phaseOf = (t: FfbbClubTeam) => phases.get(t.id) ?? 1;
     const latestPhase = new Map<Team, number>(); // dernière phase du championnat où l'équipe est engagée
     const rankingPhase = new Map<Team, number>(); // phase dont le classement est affiché
     const ordered = [...clubTeams].sort((a, b) => Number(b.type === "DIV") - Number(a.type === "DIV") || phaseOf(a) - phaseOf(b));
@@ -220,7 +227,7 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
         const other = r.idEngagementEquipe1.id === ct.id ? r.idEngagementEquipe2 : r.idEngagementEquipe1;
         if (!other.nom?.trim() || /exempt/i.test(other.nom)) continue; // équipe exempte : pas de match ce jour-là
         const m = await toMatch(r, ct.id, team.slug, previous, names);
-        m.competition = competitionLabel(ct);
+        m.competition = competitionLabel(ct, phaseOf(ct));
         // Deux équipes du club dans la même poule (U11-1 contre U11-2) : un match pour chacune
         const otherId = other.id;
         if (clubIds.has(otherId)) {

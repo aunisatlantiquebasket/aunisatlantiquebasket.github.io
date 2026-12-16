@@ -18,6 +18,7 @@ interface ApiTeam {
 }
 interface ApiMatch {
   ffbbMatchId: string;
+  opponent?: string; // "MARSILLY - 2"
   opponentLogo?: string | null; // "/api/v1/assets/{id du logo}"
   location: string; // "GYMNASE MUNICIPAL, Rue du Stade, 17700 SURGERES"
 }
@@ -94,6 +95,9 @@ let comitePath = ""; // "/ligues/naq/comites/0017" (pour les liens vers competit
 let teamsByPath = new Map<string, { pouleId: string; code: string; engagementId: string; number: string }>();
 let venues = new Map<string, string>();
 let opponentLogos = new Map<string, string>(); // id du match → id du logo de l'adversaire
+// Un même match s'appelle "sc_16155861" dans la liste du club et "sc_200000003069119_16155861" dans sa poule
+const matchKey = (id: string) => id.split("_").pop() ?? id;
+let opponentLabels = new Map<string, string>(); // id du match → libellé de l'adversaire dans la liste du club
 let poules = new Map<string, Promise<ApiPoule>>();
 
 function loadPoule(id: string): Promise<ApiPoule> {
@@ -110,13 +114,25 @@ const splitLabel = (label: string): [string, string] => {
 };
 
 /**
+ * Libellé d'équipe ramené à la forme habituelle "NOM - 2". Certaines poules (phase 2 du mini-basket…)
+ * écrivent "Saujon Basket Club 3 U11" : catégorie retirée, numéro d'équipe (un seul chiffre) détaché.
+ */
+function cleanLabel(label: string): string {
+  const clean = label.replace(/\s+/g, " ").trim();
+  // Forme habituelle, en majuscules ("CIRE SPORTS - 2", "ST CLEMENT BASKET 17") : inchangée
+  if (clean === clean.toUpperCase() || / - \d+$/.test(clean)) return clean;
+  // En majuscules comme les autres libellés, pour la même mise en forme ("ST AGNANT" → « Saint-Agnant »)
+  return clean.replace(/\sU\d{1,2}$/, "").replace(/^(.*\S) ([2-9])$/, "$1 - $2").toUpperCase();
+}
+
+/**
  * Classement ramené à un seul format, quel que soit celui de l'API (l'ancien, ou le nouveau sans numéro
  * d'équipe ni logo). Numéro et logo de chaque équipe sont alors retrouvés dans les rencontres de la poule,
  * et nos équipes reconnues à leur nom quand l'identifiant fourni est provisoire.
  * Les lignes de classement sans équipe (engagement retiré…) sont ignorées.
  */
 function normalizePoule(poule: RawPoule, pouleId: string): ApiPoule {
-  const rencontres = poule.rencontres ?? [];
+  const rencontres = (poule.rencontres ?? []).map((r) => ({ ...r, nomEquipe1: cleanLabel(r.nomEquipe1 ?? ""), nomEquipe2: cleanLabel(r.nomEquipe2 ?? "") }));
   const rows = poule.classements ?? [];
   const old = rows.filter((c): c is ApiClassement => "id_engagement" in c && Boolean(c.id_engagement));
   if (old.length) return { nom: poule.nom, rencontres, classements: old };
@@ -137,7 +153,7 @@ function normalizePoule(poule: RawPoule, pouleId: string): ApiPoule {
   const classements: ApiClassement[] = [];
   for (const c of rows as ApiClassementV2[]) {
     if (!c.idEngagement?.id) continue;
-    const [nom, numberInName] = splitLabel(c.idEngagement.nom);
+    const [nom, numberInName] = splitLabel(cleanLabel(c.idEngagement.nom));
     let id = c.idEngagement.id;
     let number = numberInName;
     const mine = ours.find((t) => t.engagementId === id);
@@ -197,8 +213,9 @@ export async function getClubTeams(clubPath: string, organismeId: string): Promi
     get<{ teams: ApiTeam[] }>(`/club/${organismeId}/teams`),
     get<{ matches: ApiMatch[] }>(`/club/${organismeId}/matches`),
   ]);
-  venues = new Map(matches.map((m) => [m.ffbbMatchId, m.location]));
-  opponentLogos = new Map(matches.flatMap((m) => (m.opponentLogo ? [[m.ffbbMatchId, m.opponentLogo.split("/").pop()!] as [string, string]] : [])));
+  venues = new Map(matches.map((m) => [matchKey(m.ffbbMatchId), m.location]));
+  opponentLabels = new Map(matches.flatMap((m) => (m.opponent ? [[matchKey(m.ffbbMatchId), cleanLabel(m.opponent)] as [string, string]] : [])));
+  opponentLogos = new Map(matches.flatMap((m) => (m.opponentLogo ? [[matchKey(m.ffbbMatchId), m.opponentLogo.split("/").pop()!] as [string, string]] : [])));
 
   const result: FfbbClubTeam[] = [];
   for (const t of teams) {
@@ -246,7 +263,9 @@ export async function getTeamPage(teamPath: string): Promise<{ rencontres: FfbbR
     const c = byLabel.get(label);
     const m = label.match(/^(.*) - (\d+)$/);
     // Poule sans classement publié (mini-basket…) : notre équipe est reconnue à son nom et son numéro
-    const ours = !c && normalize(m?.[1] ?? label) === normalize(club.name) ? ourByNumber.get(m?.[2] ?? "1") : undefined;
+    // (seule équipe du club dans la poule : reconnue même si son numéro n'est pas écrit, "AUNIS ATLANTIQUE BASKET" pour l'équipe 2)
+    const isClub = !c && normalize(m?.[1] ?? label) === normalize(club.name);
+    const ours = isClub ? (ourByNumber.get(m?.[2] ?? "1") ?? (ourByNumber.size === 1 ? [...ourByNumber.values()][0] : undefined)) : undefined;
     return {
       id: c?.id_engagement.id ?? ours ?? label,
       nom: c?.id_engagement.nom ?? m?.[1] ?? label,
@@ -257,8 +276,17 @@ export async function getTeamPage(teamPath: string): Promise<{ rencontres: FfbbR
 
   // Logo de l'adversaire sans classement publié (phase 2, mini-basket…) : repris de la liste des matchs du club
   const withLogo = (e: FfbbEngagementRef, matchId: string): FfbbEngagementRef => {
-    const logo = opponentLogos.get(matchId);
+    const logo = opponentLogos.get(matchKey(matchId));
     return e.idOrganisme || !logo || [...ourByNumber.values()].includes(e.id) ? e : { ...e, idOrganisme: { id: "", logo: { id: logo } } };
+  };
+
+  // Adversaire écrit sans son numéro dans la poule ("MARSILLY") : numéro repris de la liste des matchs du club ("MARSILLY - 2")
+  const withNumber = (label: string, matchId: string): string => {
+    const known = opponentLabels.get(matchKey(matchId));
+    const [name, number] = splitLabel(label);
+    if (!known || number) return label;
+    const [knownName, knownNumber] = splitLabel(known);
+    return knownNumber && normalize(knownName) === normalize(name) ? known : label;
   };
 
   const rencontres = poule.rencontres.map((r) => ({
@@ -271,8 +299,8 @@ export async function getTeamPage(teamPath: string): Promise<{ rencontres: FfbbR
     resultatEquipe2: r.resultatEquipe2 === "None" ? null : r.resultatEquipe2,
     // Sans code de compétition, le lien du match renvoie vers la page de l'équipe
     url_competition: code ? `${comitePath}/competitions/${code.toLowerCase()}/match/${r.id}` : teamPath,
-    idEngagementEquipe1: withLogo(ref(r.nomEquipe1), r.id),
-    idEngagementEquipe2: withLogo(ref(r.nomEquipe2), r.id),
+    idEngagementEquipe1: withLogo(ref(withNumber(r.nomEquipe1, r.id)), r.id),
+    idEngagementEquipe2: withLogo(ref(withNumber(r.nomEquipe2, r.id)), r.id),
   }));
   const classement = poule.classements.map((c) => ({
     idEngagement: { id: c.id_engagement.id },
@@ -306,8 +334,11 @@ export async function getStandings(teamPath: string): Promise<FfbbStandingRow[]>
 
 /** Salle d'un match du club : "GYMNASE MUNICIPAL, Rue du Stade, 17700 SURGERES" */
 export async function getMatchSalle(matchPath: string): Promise<FfbbSalle | undefined> {
-  const location = venues.get(matchPath.split("/").pop() ?? "");
+  const location = venues.get(matchKey(matchPath.split("/").pop() ?? ""));
   if (!location) return undefined;
   const i = location.indexOf(",");
-  return i < 0 ? { nom: location, adresse: "" } : { nom: location.slice(0, i).trim(), adresse: location.slice(i + 1).trim() };
+  if (i >= 0) return { nom: location.slice(0, i).trim(), adresse: location.slice(i + 1).trim() };
+  // Sans virgule : "GYMNASE INTERCOMMUNAL BEL AIR Rue de Bel-air 17230 Marans", le nom s'arrête à la rue ou au code postal
+  const m = location.match(/^(.*?)\s+((?:\d+\s*(?:bis|ter)?,?\s+)?(?:rue|avenue|av\.?|chemin|route|all[ée]e|boulevard|bd|place|impasse|quai|cours|esplanade|square|rond-point|lieu-dit|zone|za|zi|parc)\b.*|\d{5}\s.*)$/i);
+  return m ? { nom: m[1].trim(), adresse: m[2].trim() } : { nom: location.trim(), adresse: "" };
 }
