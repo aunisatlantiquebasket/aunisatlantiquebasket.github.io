@@ -285,8 +285,7 @@
     "source": "ffbb",
     "round": 1,
     "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850086",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850086"
   },
   {
     "id": "ffbb-200000014939787",
@@ -319,8 +318,7 @@
     "source": "ffbb",
     "round": 1,
     "opponentLogo": "/img/logo-rond.svg",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850061"
   },
   {
     "id": "ffbb-200000014850061-u11-2",
@@ -404,8 +402,7 @@
     "source": "ffbb",
     "round": 2,
     "opponentLogo": "/img/clubs/4b960841-5d7e-4b4d-b892-6cef90e7e17a.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850065",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850065"
   },
   {
     "id": "ffbb-200000014850091",
@@ -421,8 +418,7 @@
     "source": "ffbb",
     "round": 2,
     "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850091",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850091"
   },
   {
     "id": "ffbb-200000014939802",
@@ -523,8 +519,7 @@
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/6786ecf4-f8a6-49ef-921b-3ca41c43c477.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850098",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu9-3/match/200000014850098"
   },
   {
     "id": "ffbb-200000014939939",
@@ -574,8 +569,7 @@
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850069",
-    "competition": "Phase 1"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-3/match/200000014850069"
   },
   {
     "id": "ffbb-200000014645960",
@@ -604,8 +598,7 @@
     "source": "ffbb",
     "round": 1,
     "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-200000014645965",
@@ -621,32 +614,6 @@
     "competition": "Championnat"
   },
   {
-    "id": "ffbb-sc_200000003069119_16155866",
-    "teamSlug": "u11-1",
-    "date": "2027-01-16T00:00:00",
-    "opponent": "Saint-Rogatien Basket Club 3",
-    "home": true,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "source": "ffbb",
-    "round": 2,
-    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-sc_200000003069128_16155175",
-    "teamSlug": "u9",
-    "date": "2027-01-16T00:00:00",
-    "opponent": "Stade Rochelais Rupella 4",
-    "home": false,
-    "venue": "Salle à confirmer",
-    "source": "ffbb",
-    "round": 1,
-    "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743584540.90753.png?height=96&fit=contain&format=webp",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
-    "competition": "Phase 2"
-  },
-  {
     "id": "ffbb-sc_200000003069130_16155093",
     "teamSlug": "u11-2",
     "date": "2027-01-16T00:00:00",
@@ -658,6 +625,30 @@
     "opponentLogo": "https://api.ffbb.com/assets/club-logo-1727206703.997761.png?height=96&fit=contain&format=webp",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-4/match/sc_200000003069130_16155093",
     "competition": "Phase 2"
+  },
+  {
+    "id": "ffbb-sc_200000003069119_16155866",
+    "teamSlug": "u11-1",
+    "date": "2027-01-16T00:00:00",
+    "opponent": "Saint-Rogatien Basket Club 3",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 2,
+    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
+  },
+  {
+    "id": "ffbb-sc_200000003069128_16155175",
+    "teamSlug": "u9",
+    "date": "2027-01-16T00:00:00",
+    "opponent": "Stade Rochelais Rupella 4",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 1,
+    "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743584540.90753.png?height=96&fit=contain&format=webp",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740"
   },
   {
     "id": "ffbb-200000014645970",
@@ -682,8 +673,7 @@
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/db85d375-5644-418c-babf-94d5a01e1ff4.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-sc_200000003069119_16155875",
@@ -695,8 +685,7 @@
     "source": "ffbb",
     "round": 4,
     "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743583939.963911.png?height=96&fit=contain&format=webp",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-sc_200000003069128_16155181",
@@ -707,8 +696,7 @@
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 2,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740"
   },
   {
     "id": "ffbb-200000014645975",
@@ -733,8 +721,7 @@
     "source": "ffbb",
     "round": 5,
     "opponentLogo": "/img/clubs/caf28633-fc09-4f43-a950-81da7ccf5b33.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-200000014645980",
@@ -758,33 +745,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 6,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-sc_200000003069119_16155887",
-    "teamSlug": "u11-1",
-    "date": "2027-03-06T00:00:00",
-    "opponent": "Saujon Basket Club 3",
-    "home": false,
-    "venue": "Salle à confirmer",
-    "source": "ffbb",
-    "round": 7,
-    "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743583951.149382.jpg?height=96&fit=contain&format=webp",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-sc_200000003069128_16155193",
-    "teamSlug": "u9",
-    "date": "2027-03-06T00:00:00",
-    "opponent": "Saint-Clément Basket 17",
-    "home": true,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "source": "ffbb",
-    "round": 3,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-sc_200000003069130_16155100",
@@ -798,6 +759,29 @@
     "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-4/match/sc_200000003069130_16155100",
     "competition": "Phase 2"
+  },
+  {
+    "id": "ffbb-sc_200000003069119_16155887",
+    "teamSlug": "u11-1",
+    "date": "2027-03-06T00:00:00",
+    "opponent": "Saujon Basket Club 3",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 7,
+    "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743583951.149382.jpg?height=96&fit=contain&format=webp",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
+  },
+  {
+    "id": "ffbb-sc_200000003069128_16155193",
+    "teamSlug": "u9",
+    "date": "2027-03-06T00:00:00",
+    "opponent": "Saint-Clément Basket 17",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 3,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740"
   },
   {
     "id": "ffbb-200000014645985",
@@ -822,8 +806,7 @@
     "source": "ffbb",
     "round": 8,
     "opponentLogo": "/img/clubs/272f92c7-fd68-4b28-a873-8f98f0b6d2bb.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-200000014645990",
@@ -839,31 +822,6 @@
     "competition": "Championnat"
   },
   {
-    "id": "ffbb-sc_200000003069119_16155894",
-    "teamSlug": "u11-1",
-    "date": "2027-03-20T00:00:00",
-    "opponent": "Saint-Rogatien Basket Club 3",
-    "home": false,
-    "venue": "Salle à confirmer",
-    "source": "ffbb",
-    "round": 9,
-    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-sc_200000003069128_16155203",
-    "teamSlug": "u9",
-    "date": "2027-03-20T00:00:00",
-    "opponent": "Saint-Martin-de-Ré",
-    "home": true,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "source": "ffbb",
-    "round": 4,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
-    "competition": "Phase 2"
-  },
-  {
     "id": "ffbb-sc_200000003069130_16155102",
     "teamSlug": "u11-2",
     "date": "2027-03-20T00:00:00",
@@ -875,6 +833,29 @@
     "opponentLogo": "/img/clubs/43b7bb88-2c53-4b8c-9e3a-f6165ead7128.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-4/match/sc_200000003069130_16155102",
     "competition": "Phase 2"
+  },
+  {
+    "id": "ffbb-sc_200000003069119_16155894",
+    "teamSlug": "u11-1",
+    "date": "2027-03-20T00:00:00",
+    "opponent": "Saint-Rogatien Basket Club 3",
+    "home": false,
+    "venue": "Salle à confirmer",
+    "source": "ffbb",
+    "round": 9,
+    "opponentLogo": "/img/clubs/ae760c7b-9544-410c-9ded-1aec8d772450.png",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
+  },
+  {
+    "id": "ffbb-sc_200000003069128_16155203",
+    "teamSlug": "u9",
+    "date": "2027-03-20T00:00:00",
+    "opponent": "Saint-Martin-de-Ré",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 4,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740"
   },
   {
     "id": "ffbb-200000014645995",
@@ -890,31 +871,6 @@
     "competition": "Championnat"
   },
   {
-    "id": "ffbb-sc_200000003069119_16155900",
-    "teamSlug": "u11-1",
-    "date": "2027-04-03T00:00:00",
-    "opponent": "Haute Saintonge Basket",
-    "home": true,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "source": "ffbb",
-    "round": 10,
-    "opponentLogo": "/img/clubs/db85d375-5644-418c-babf-94d5a01e1ff4.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
-  },
-  {
-    "id": "ffbb-sc_200000003069128_16155210",
-    "teamSlug": "u9",
-    "date": "2027-04-03T00:00:00",
-    "opponent": "La Rochelle Villeneuve-les-Salines 2",
-    "home": true,
-    "venue": "Gymnase intercommunal Bel Air, Marans",
-    "source": "ffbb",
-    "round": 5,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
-    "competition": "Phase 2"
-  },
-  {
     "id": "ffbb-sc_200000003069130_16155106",
     "teamSlug": "u11-2",
     "date": "2027-04-03T00:00:00",
@@ -926,6 +882,29 @@
     "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743584540.90753.png?height=96&fit=contain&format=webp",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/competitions/dxu11-4/match/sc_200000003069130_16155106",
     "competition": "Phase 2"
+  },
+  {
+    "id": "ffbb-sc_200000003069119_16155900",
+    "teamSlug": "u11-1",
+    "date": "2027-04-03T00:00:00",
+    "opponent": "Haute Saintonge Basket",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 10,
+    "opponentLogo": "/img/clubs/db85d375-5644-418c-babf-94d5a01e1ff4.png",
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
+  },
+  {
+    "id": "ffbb-sc_200000003069128_16155210",
+    "teamSlug": "u9",
+    "date": "2027-04-03T00:00:00",
+    "opponent": "La Rochelle Villeneuve-les-Salines 2",
+    "home": true,
+    "venue": "Gymnase intercommunal Bel Air, Marans",
+    "source": "ffbb",
+    "round": 5,
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740"
   },
   {
     "id": "ffbb-200000014646000",
@@ -950,8 +929,7 @@
     "source": "ffbb",
     "round": 11,
     "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743583939.963911.png?height=96&fit=contain&format=webp",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-200000014646005",
@@ -976,8 +954,7 @@
     "source": "ffbb",
     "round": 12,
     "opponentLogo": "/img/clubs/caf28633-fc09-4f43-a950-81da7ccf5b33.png",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-sc_200000003069119_16155913",
@@ -988,8 +965,7 @@
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 13,
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   },
   {
     "id": "ffbb-sc_200000003069119_16155925",
@@ -1001,7 +977,6 @@
     "source": "ffbb",
     "round": 14,
     "opponentLogo": "https://api.ffbb.com/assets/cacheimage-1743583951.149382.jpg?height=96&fit=contain&format=webp",
-    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
-    "competition": "Phase 2"
+    "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688"
   }
 ]
