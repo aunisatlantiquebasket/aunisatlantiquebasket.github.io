@@ -86,7 +86,8 @@
         "diff": -67,
         "isUs": true
       }
-    ]
+    ],
+    "rankingPhase": 1
   },
   {
     "slug": "u11-1",
@@ -164,7 +165,8 @@
         "diff": -181,
         "isUs": false
       }
-    ]
+    ],
+    "rankingPhase": 1
   },
   {
     "slug": "u13-masculins",
