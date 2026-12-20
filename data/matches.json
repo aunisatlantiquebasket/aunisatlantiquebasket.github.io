@@ -139,7 +139,7 @@
     "id": "ffbb-200000014757790",
     "teamSlug": "u13-masculins",
     "date": "2026-10-10T14:00:00",
-    "opponent": "CTC Basket Océan 17 - Rochefort BC 2",
+    "opponent": "CTC Basket Ocean 17 - Rochefort Basket Club 2",
     "home": true,
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "score": {
@@ -758,6 +758,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 6,
+    "opponentLogo": "/img/clubs/4abfa24e-16c5-431d-afeb-7c69d6142254.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
@@ -792,7 +793,7 @@
     "date": "2027-03-06T00:00:00",
     "opponent": "Aytré Basket Ball 2",
     "home": false,
-    "venue": "Complexe Sportif des Galeres, Aytré",
+    "venue": "Complexe Sportif des Galeres, Aytre",
     "source": "ffbb",
     "round": 3,
     "opponentLogo": "/img/clubs/6f1b0943-26b1-42e7-a771-cc37754a632d.png",
@@ -911,6 +912,7 @@
     "venue": "Gymnase intercommunal Bel Air, Marans",
     "source": "ffbb",
     "round": 5,
+    "opponentLogo": "/img/clubs/4abfa24e-16c5-431d-afeb-7c69d6142254.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444740",
     "competition": "Phase 2"
   },
@@ -988,6 +990,7 @@
     "venue": "Salle à confirmer",
     "source": "ffbb",
     "round": 13,
+    "opponentLogo": "/img/clubs/4abfa24e-16c5-431d-afeb-7c69d6142254.png",
     "ffbbUrl": "https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020/equipes/200000005444688",
     "competition": "Phase 2"
   },
