@@ -84,8 +84,10 @@ async function get<T>(path: string): Promise<T> {
   // Le service renvoie parfois des erreurs passagères (502…) : jusqu'à 4 essais espacés
   for (let attempt = 1; ; attempt++) {
     // Sans paramètre, le relais sert une copie gardée en cache plusieurs jours : les équipes et calendriers
-    // nouvellement publiés n'apparaissaient pas. « refresh=1 » demande la version à jour.
-    const res = await fetch(API_URL + path + (path.includes("?") ? "&" : "?") + "refresh=1", {
+    // nouvellement publiés n'apparaissaient pas. « refresh=1 » demande la version à jour, seulement pour la liste
+    // des équipes et des matchs du club (deux demandes par synchronisation), pour ménager le relais.
+    const fresh = path.startsWith("/club/") ? (path.includes("?") ? "&" : "?") + "refresh=1" : "";
+    const res = await fetch(API_URL + path + fresh, {
       headers: { "User-Agent": USER_AGENT },
       signal: AbortSignal.timeout(30_000),
     });
