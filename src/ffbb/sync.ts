@@ -183,7 +183,8 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
     for (const ct of clubTeams.filter((t) => t.type === "DIV").sort((a, b) => a.id.localeCompare(b.id))) {
       const explicit = Number(ct.label.match(/phase\s*(\d+)/i)?.[1]);
       const before = [...phases.keys()].filter((id) => ffbbKey(clubTeams.find((t) => t.id === id)!) === ffbbKey(ct)).length;
-      phases.set(ct.id, explicit || before + 1);
+      // « … - Phase 2 - Phase 2 » (U13, U15) : troisième championnat de l'équipe, donc phase 3
+      phases.set(ct.id, Math.max(explicit || 0, before + 1));
     }
     const phaseOf = (t: FfbbClubTeam) => phases.get(t.id) ?? 1;
     const latestPhase = new Map<Team, number>(); // dernière phase du championnat où l'équipe est engagée
@@ -356,6 +357,12 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       const p = best.p;
       claimed.add(p.id);
       const kept = { id: p.id, teamSlug: p.teamSlug, opponent: p.opponent, home: p.home, opponentLogo: p.opponentLogo, ffbbUrl: p.ffbbUrl, round: p.round };
+      // Même club adverse lu avec un autre numéro d'équipe (« Stade Rochelais Basket 8 » devenu « … 3 ») :
+      // la nouvelle lecture, qui donne explicitement le numéro, corrige l'ancienne
+      const number = (s: string) => s.match(/\s(\d+)$/)?.[1];
+      const renumbered = number(m.opponent) && number(p.opponent) && number(m.opponent) !== number(p.opponent)
+        && [...words(p.opponent)].some((w) => mw.has(w)) && !m.opponentLogo?.startsWith("/img/logo-rond");
+      if (renumbered) Object.assign(kept, { opponent: m.opponent, opponentLogo: m.opponentLogo ?? p.opponentLogo });
       Object.assign(m, Object.fromEntries(Object.entries(kept).filter(([, v]) => v !== undefined)));
       if (m.venue === UNKNOWN_VENUE && p.venue) m.venue = p.venue; // salle connue gardée si la source ne la donne plus
     }
@@ -444,7 +451,7 @@ async function venueFor(r: FfbbRencontre, home: boolean, prev: Match | undefined
   const needsRefresh = !r.joue && daysAway >= 0 && daysAway <= VENUE_REFRESH_DAYS;
   if (prev?.venue && prev.date === r.date_rencontre.slice(0, 19) && !needsRefresh) return prev.venue;
 
-  const salle = await getMatchSalle(r.url_competition);
+  const salle = await getMatchSalle(r.id); // le lien ne contient pas toujours le match (compétition sans code)
   if (!salle?.nom) return prev?.venue || fallback;
   const nom = prettify(salle.nom, names);
   if (prev?.venue.startsWith(`${nom},`)) return prev.venue; // même salle : garde la ville déjà bien écrite

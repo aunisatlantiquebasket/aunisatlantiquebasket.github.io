@@ -21,6 +21,9 @@ interface ApiMatch {
   opponent?: string; // "MARSILLY - 2"
   opponentLogo?: string | null; // "/api/v1/assets/{id du logo}"
   location: string; // "GYMNASE MUNICIPAL, Rue du Stade, 17700 SURGERES"
+  pouleId?: string;
+  dateISO?: string; // "2027-01-09"
+  numeroEquipe?: string;
 }
 interface ApiCompetition {
   code: string; // "DMU13"
@@ -80,7 +83,9 @@ type RawPoule = { nom?: string; rencontres?: ApiRencontre[]; classements?: (ApiC
 async function get<T>(path: string): Promise<T> {
   // Le service renvoie parfois des erreurs passagères (502…) : jusqu'à 4 essais espacés
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(API_URL + path, {
+    // Sans paramètre, le relais sert une copie gardée en cache plusieurs jours : les équipes et calendriers
+    // nouvellement publiés n'apparaissaient pas. « refresh=1 » demande la version à jour.
+    const res = await fetch(API_URL + path + (path.includes("?") ? "&" : "?") + "refresh=1", {
       headers: { "User-Agent": USER_AGENT },
       signal: AbortSignal.timeout(30_000),
     });
@@ -96,7 +101,15 @@ let teamsByPath = new Map<string, { pouleId: string; code: string; engagementId:
 let venues = new Map<string, string>();
 let opponentLogos = new Map<string, string>(); // id du match → id du logo de l'adversaire
 // Un même match s'appelle "sc_16155861" dans la liste du club et "sc_200000003069119_16155861" dans sa poule
-const matchKey = (id: string) => id.split("_").pop() ?? id;
+// Les matchs de la liste du club et ceux de la poule n'ont pas toujours le même identifiant
+// ("200000015120001" d'un côté, "sc_200000003072591_16160001" de l'autre) : le match de la poule
+// est alors relié à celui du club par la poule et le jour (voir linkClubMatches)
+let aliases = new Map<string, string>();
+let clubMatches: ApiMatch[] = [];
+const matchKey = (id: string) => {
+  const key = id.split("_").pop() ?? id;
+  return aliases.get(key) ?? key;
+};
 let opponentLabels = new Map<string, string>(); // id du match → libellé de l'adversaire dans la liste du club
 let poules = new Map<string, Promise<ApiPoule>>();
 
@@ -253,6 +266,8 @@ export async function getClubTeams(clubPath: string, organismeId: string): Promi
     get<{ teams: ApiTeam[] }>(`/club/${organismeId}/teams`),
     get<{ matches: ApiMatch[] }>(`/club/${organismeId}/matches`),
   ]);
+  clubMatches = matches;
+  aliases = new Map();
   venues = new Map(matches.map((m) => [matchKey(m.ffbbMatchId), m.location]));
   opponentLabels = new Map(matches.flatMap((m) => (m.opponent ? [[matchKey(m.ffbbMatchId), cleanLabel(m.opponent)] as [string, string]] : [])));
   opponentLogos = new Map(matches.flatMap((m) => (m.opponentLogo ? [[matchKey(m.ffbbMatchId), m.opponentLogo.split("/").pop()!] as [string, string]] : [])));
@@ -290,12 +305,29 @@ function teamInfo(teamPath: string) {
   return info;
 }
 
+/** Relie les rencontres de la poule jouées par le club aux matchs de la liste du club : même poule, même jour */
+function linkClubMatches(poule: ApiPoule, pouleId: string, isClub: (label: string) => boolean): void {
+  const known = new Set(clubMatches.map((m) => m.ffbbMatchId.split("_").pop()));
+  for (const r of poule.rencontres) {
+    const key = r.id.split("_").pop() ?? r.id;
+    if (known.has(key) || aliases.has(key)) continue;
+    const side = [r.nomEquipe1, r.nomEquipe2].find((l) => l && isClub(l));
+    if (!side) continue;
+    const number = splitLabel(side)[1] || "1";
+    const day = r.date_rencontre.slice(0, 10);
+    const found = clubMatches.filter((m) => m.pouleId === pouleId && m.dateISO?.slice(0, 10) === day);
+    const same = found.length > 1 ? found.filter((m) => (m.numeroEquipe || "1") === number) : found;
+    if (same.length === 1) aliases.set(key, same[0].ffbbMatchId.split("_").pop()!);
+  }
+}
+
 export async function getTeamPage(teamPath: string): Promise<{ rencontres: FfbbRencontre[]; classement: FfbbClassement[] }> {
   const { pouleId, code } = teamInfo(teamPath);
   // Équipes du club engagées dans cette poule, par numéro ("1", "2"…)
   const ourByNumber = new Map([...teamsByPath.values()].filter((t) => t.pouleId === pouleId).map((t) => [t.number, t.engagementId]));
   const poule = await loadPoule(pouleId);
   const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+  linkClubMatches(poule, pouleId, (label) => normalize(splitLabel(label)[0]) === normalize(club.name));
 
   // Les rencontres ne donnent que le nom des équipes : on les relie aux engagements du classement
   const byLabel = new Map(poule.classements.map((c) => [engagementLabel(c.id_engagement), c]));
