@@ -46,6 +46,11 @@ automatiquement via l'API [ffbb-api.desimone.fr](https://ffbb-api.desimone.fr/),
 [competitions.ffbb.com](https://competitions.ffbb.com/ligues/naq/comites/0017/clubs/naq0017020)
 bloque les robots depuis fin septembre 2026 : il reste la référence pour les liens du site.
 
+Depuis le 22 décembre 2026, ce service est **privé** : il faut une clé, à demander à son auteur
+(voir [son projet](https://github.com/nickdesi/ffbb-data-client)). Une fois la clé obtenue, dans le dépôt GitHub :
+**Settings → Secrets and variables → Actions → New repository secret**, nom `FFBB_API_KEY`, valeur : la clé.
+Ne jamais l'écrire dans un fichier du dépôt. Sans clé, la synchro s'arrête et le site garde les données précédentes.
+
 - **En ligne** : par le robot de publication, toutes les 3 h.
 - **Sur votre ordinateur** : `npm run sync-ffbb`, ou automatiquement pendant `npm run dev`
   (`FFBB_SYNC=off` la désactive, `FFBB_SYNC_HOURS=6` change la fréquence).

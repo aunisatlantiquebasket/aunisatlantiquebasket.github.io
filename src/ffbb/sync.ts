@@ -362,7 +362,11 @@ async function runSync(log: (msg: string) => void): Promise<SyncStatus> {
       const number = (s: string) => s.match(/\s(\d+)$/)?.[1];
       const renumbered = number(m.opponent) && number(p.opponent) && number(m.opponent) !== number(p.opponent)
         && [...words(p.opponent)].some((w) => mw.has(w)) && !m.opponentLogo?.startsWith("/img/logo-rond");
-      if (renumbered) Object.assign(kept, { opponent: m.opponent, opponentLogo: m.opponentLogo ?? p.opponentLogo });
+      // Match à venir de la même équipe contre un tout autre club : la FFBB a remplacé l'adversaire
+      const replaced = p.teamSlug === m.teamSlug && p.home === m.home && m.date > new Date().toISOString()
+        && ![...words(p.opponent)].some((w) => mw.has(w)) && !m.opponentLogo?.startsWith("/img/logo-rond");
+      if (replaced) kept.opponentLogo = undefined;
+      if (renumbered || replaced) Object.assign(kept, { opponent: m.opponent, opponentLogo: m.opponentLogo ?? kept.opponentLogo });
       Object.assign(m, Object.fromEntries(Object.entries(kept).filter(([, v]) => v !== undefined)));
       if (m.venue === UNKNOWN_VENUE && p.venue) m.venue = p.venue; // salle connue gardée si la source ne la donne plus
     }

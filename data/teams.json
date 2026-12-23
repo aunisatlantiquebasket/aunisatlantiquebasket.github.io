@@ -268,7 +268,8 @@
     ],
     "ffbbKey": "U13-M-1",
     "active": true,
-    "coach": "Alexandre, Julien, Guillaume"
+    "coach": "Alexandre, Julien, Guillaume",
+    "rankingPhase": 2
   },
   {
     "slug": "u15-feminines",
@@ -370,7 +371,8 @@
     ],
     "ffbbKey": "U15-F-1",
     "active": true,
-    "coach": "Noé, Jérémie"
+    "coach": "Noé, Jérémie",
+    "rankingPhase": 2
   },
   {
     "slug": "seniors-masculins",

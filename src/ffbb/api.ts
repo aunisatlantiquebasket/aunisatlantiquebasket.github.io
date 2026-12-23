@@ -8,6 +8,9 @@ import { club } from "../config.js";
 import type { FfbbClassement, FfbbClubTeam, FfbbEngagementRef, FfbbRencontre, FfbbSalle, FfbbStandingRow } from "./client.js";
 
 const API_URL = "https://ffbb-api.desimone.fr/api/v1";
+// Depuis le 22 décembre 2026, ce service est privé : il faut une clé, à demander à son auteur.
+// Elle n'est jamais écrite dans le dépôt : secret GitHub FFBB_API_KEY (démarche dans le README).
+const API_KEY = process.env.FFBB_API_KEY?.trim() ?? "";
 const USER_AGENT = "AAB-site-sync/1.0 (site du club Aunis Atlantique Basket)";
 
 interface ApiTeam {
@@ -81,6 +84,8 @@ interface ApiPoule {
 type RawPoule = { nom?: string; rencontres?: ApiRencontre[]; classements?: (ApiClassement | ApiClassementV2)[] };
 
 async function get<T>(path: string): Promise<T> {
+  // Sans clé, le service refuse tout : inutile de le solliciter
+  if (!API_KEY) throw new Error("clé d'accès FFBB_API_KEY absente (voir le README)");
   // Le service renvoie parfois des erreurs passagères (502…) : jusqu'à 4 essais espacés
   for (let attempt = 1; ; attempt++) {
     // Sans paramètre, le relais sert une copie gardée en cache plusieurs jours : les équipes et calendriers
@@ -88,10 +93,11 @@ async function get<T>(path: string): Promise<T> {
     // des équipes et des matchs du club (deux demandes par synchronisation), pour ménager le relais.
     const fresh = path.startsWith("/club/") ? (path.includes("?") ? "&" : "?") + "refresh=1" : "";
     const res = await fetch(API_URL + path + fresh, {
-      headers: { "User-Agent": USER_AGENT },
+      headers: { "User-Agent": USER_AGENT, "X-API-Key": API_KEY },
       signal: AbortSignal.timeout(30_000),
     });
     if (res.ok) return (await res.json()) as T;
+    if (res.status === 401 || res.status === 403) throw new Error(`API FFBB : clé FFBB_API_KEY refusée (HTTP ${res.status})`);
     if (res.status < 500 || attempt === 4) throw new Error(`API FFBB : HTTP ${res.status} sur ${path}`);
     await new Promise((resolve) => setTimeout(resolve, attempt * 5_000));
   }
